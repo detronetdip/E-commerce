@@ -1,5 +1,6 @@
 <?php
  require('../../../../utility/utility.php');
+ if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
  $id=get_safe_value($con,$_POST['id']);
  $cq="select product.*,categories.category,subcategories.subcat,sellers.f_name from product,categories,subcategories,sellers where product.cat_id=categories.id and product.scat_id=subcategories.id and product.added_by=sellers.id and product.id='$id'";
  $cr=mysqli_query($con,$cq);

@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $id=get_safe_value($con,$_POST['id']);
 $value=get_safe_value($con,$_POST['tp']);
 $row2=mysqli_fetch_assoc(mysqli_query($con,"select order_detail.order_id,orders.u_id from order_detail,orders where order_detail.id='$id' and orders.o_id=order_detail.order_id"));

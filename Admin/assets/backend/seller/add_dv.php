@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $email=get_safe_value($con,$_POST['email']);
 $pass=get_safe_value($con,$_POST['pass']);
 $mobile=get_safe_value($con,$_POST['mobile']);

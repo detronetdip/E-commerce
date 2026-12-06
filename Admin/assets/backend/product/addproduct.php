@@ -1,5 +1,6 @@
 <?php
  require('../../../../utility/utility.php');
+ if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
  $name=get_safe_value($con,$_POST['name']);
  $category=get_safe_value($con,$_POST['category']);
  $subcategory=get_safe_value($con,$_POST['subcat']);

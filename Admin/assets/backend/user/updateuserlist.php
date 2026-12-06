@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $query="select * from users order by id desc";
 $res=mysqli_query($con,$query);
 $i=1;

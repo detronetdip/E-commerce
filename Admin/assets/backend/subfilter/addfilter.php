@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $value=get_safe_value($con,$_POST['filter']);
 $subcat=get_safe_value($con,$_POST['subcat']);
 $cq="select * from sub_filter where subfilter='$value'";
