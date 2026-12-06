@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $template=' <div class="b" style="display:flex;flex-direction:column;padding:3rem 2rem">
 <div class="row" style="height:3rem; display:flex;justify-content:space-between;">
     <div class="block" style="width:15rem; font-weight: 600; color:#40464d; font-size:1.6rem; display:flex; justify-content:center; align-items:center;">

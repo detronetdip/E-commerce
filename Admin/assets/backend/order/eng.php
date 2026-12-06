@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $first=get_safe_value($con,$_POST['first']);
 $second=get_safe_value($con,$_POST['second']);
 $query="select orders.id,orders.final_val,orders.ship_fee_order,orders.order_status,order_time.added_on from orders,order_time where order_time.added_on>='$first' and order_time.added_on<='$second' and order_time.o_status='2' and order_time.oid=orders.id";

@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $pcat=get_safe_value($con,$_POST['pcat']);
 $template='';
 $q="select * from subcategories where cat_id='$pcat'";

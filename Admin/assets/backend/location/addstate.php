@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $value=get_safe_value($con,$_POST['cntry']);
 $state=get_safe_value($con,$_POST['state']);
 $cq="select * from state where state_name='$state' and c_id='$value'";

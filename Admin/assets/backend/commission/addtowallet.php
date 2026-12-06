@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $balance=get_safe_value($con,$_POST['bal']);
 $oid=get_safe_value($con,$_POST['oid']);
 $sid=get_safe_value($con,$_POST['sid']);

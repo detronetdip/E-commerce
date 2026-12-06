@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $value=get_safe_value($con,$_POST['name']);
 $pcat=get_safe_value($con,$_POST['pcat']);
 $sale=get_safe_value($con,$_POST['sale']);

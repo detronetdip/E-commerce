@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $subcat=get_safe_value($con,$_POST['bstype']);
 $cq="select * from business_type where type='$subcat'";
 $cr=mysqli_query($con,$cq);

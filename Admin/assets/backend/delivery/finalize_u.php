@@ -1,5 +1,6 @@
 <?php
 require('../../../../utility/utility.php');
+if (!isset($_SESSION['IS_LOGIN_ADMIN'])) { http_response_code(403); exit; }
 $oid=get_safe_value($con,$_POST['oid']);
 $val=get_safe_value($con,$_POST['val']);
 $f=mysqli_fetch_assoc(mysqli_query("select * from orders where id='$oid'"));
